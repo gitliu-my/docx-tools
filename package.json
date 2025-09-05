@@ -1,0 +1,79 @@
+{
+  "name": "docx-tools",
+  "displayName": "DOCX Tools",
+  "description": "压缩与解压DOCX文件的VSCode插件",
+  "version": "1.0.0",
+  "publisher": "docx-tools",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "docx",
+    "word",
+    "compress",
+    "extract",
+    "zip",
+    "office"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/docx-tools.git"
+  },
+  "homepage": "https://github.com/your-username/docx-tools#readme",
+  "bugs": {
+    "url": "https://github.com/your-username/docx-tools/issues"
+  },
+  "license": "MIT",
+  "activationEvents": [
+    "onCommand:docx-tools.extractDocx",
+    "onCommand:docx-tools.compressDocx"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "docx-tools.extractDocx",
+        "title": "解压DOCX",
+        "category": "DOCX Tools"
+      },
+      {
+        "command": "docx-tools.compressDocx",
+        "title": "压缩成DOCX",
+        "category": "DOCX Tools"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "when": "resourceExtname == '.docx'",
+          "command": "docx-tools.extractDocx",
+          "group": "7_modification"
+        },
+        {
+          "when": "resourcePath =~ /.*\\.docx-extracted$/",
+          "command": "docx-tools.compressDocx",
+          "group": "7_modification"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "16.x",
+    "@types/vscode": "^1.74.0",
+    "@types/yauzl": "^2.10.3",
+    "@types/yazl": "^3.3.0",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "yauzl": "^2.10.0",
+    "yazl": "^2.5.1"
+  }
+}

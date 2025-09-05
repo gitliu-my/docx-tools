@@ -3,7 +3,8 @@
   "displayName": "DOCX Tools",
   "description": "压缩与解压DOCX文件的VSCode插件",
   "version": "1.0.0",
-  "publisher": "docx-tools",
+  "publisher": "liumingyue",
+  "icon": "icon.png",
   "engines": {
     "vscode": "^1.74.0"
   },
@@ -20,11 +21,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-username/docx-tools.git"
+    "url": "https://github.com/gitliu-my/docx-tools.git"
   },
-  "homepage": "https://github.com/your-username/docx-tools#readme",
+  "homepage": "https://github.com/gitliu-my/docx-tools#readme",
   "bugs": {
-    "url": "https://github.com/your-username/docx-tools/issues"
+    "url": "https://github.com/gitliu-my/docx-tools/issues"
   },
   "license": "MIT",
   "activationEvents": [

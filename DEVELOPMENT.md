@@ -155,7 +155,7 @@ code --install-extension docx-tools-1.0.0.vsix
 
 # 测试功能
 # 卸载旧版本
-code --uninstall-extension docx-tools.docx-tools
+code --uninstall-extension liumingyue.docx-tools
 ```
 
 ### 3. 发布到市场（可选）

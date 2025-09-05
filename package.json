@@ -30,7 +30,8 @@
   "license": "MIT",
   "activationEvents": [
     "onCommand:docx-tools.extractDocx",
-    "onCommand:docx-tools.compressDocx"
+    "onCommand:docx-tools.compressDocx",
+    "onCommand:docx-tools.openDocx"
   ],
   "main": "./out/extension.js",
   "contributes": {
@@ -44,10 +45,20 @@
         "command": "docx-tools.compressDocx",
         "title": "压缩成DOCX",
         "category": "DOCX Tools"
+      },
+      {
+        "command": "docx-tools.openDocx",
+        "title": "打开DOCX",
+        "category": "DOCX Tools"
       }
     ],
     "menus": {
       "explorer/context": [
+        {
+          "when": "resourceExtname == '.docx'",
+          "command": "docx-tools.openDocx",
+          "group": "navigation"
+        },
         {
           "when": "resourceExtname == '.docx'",
           "command": "docx-tools.extractDocx",

@@ -29,6 +29,27 @@ export function activate(context: vscode.ExtensionContext) {
         }
     });
 
+    // 注册打开DOCX命令
+    const openCommand = vscode.commands.registerCommand('docx-tools.openDocx', async (uri: vscode.Uri) => {
+        if (!uri) {
+            vscode.window.showErrorMessage('请选择一个DOCX文件');
+            return;
+        }
+
+        const docxPath = uri.fsPath;
+        if (!docxPath.endsWith('.docx')) {
+            vscode.window.showErrorMessage('请选择一个DOCX文件');
+            return;
+        }
+
+        try {
+            await openDocxWithDefaultApp(docxPath);
+            vscode.window.showInformationMessage('正在使用默认应用程序打开DOCX文件...');
+        } catch (error) {
+            vscode.window.showErrorMessage(`打开失败: ${error}`);
+        }
+    });
+
     // 注册压缩成DOCX命令
     const compressCommand = vscode.commands.registerCommand('docx-tools.compressDocx', async (uri: vscode.Uri) => {
         if (!uri) {
@@ -51,10 +72,53 @@ export function activate(context: vscode.ExtensionContext) {
         }
     });
 
-    context.subscriptions.push(extractCommand, compressCommand);
+    context.subscriptions.push(extractCommand, openCommand, compressCommand);
 }
 
 export function deactivate() {}
+
+/**
+ * 使用系统默认应用程序打开DOCX文件
+ */
+async function openDocxWithDefaultApp(docxPath: string): Promise<void> {
+    return new Promise((resolve, reject) => {
+        const { spawn } = require('child_process');
+        
+        let command: string;
+        let args: string[];
+        
+        if (process.platform === 'darwin') {
+            // macOS
+            command = 'open';
+            args = [docxPath];
+        } else if (process.platform === 'win32') {
+            // Windows
+            command = 'cmd';
+            args = ['/c', 'start', '""', docxPath];
+        } else {
+            // Linux
+            command = 'xdg-open';
+            args = [docxPath];
+        }
+        
+        const child = spawn(command, args, { detached: true, stdio: 'ignore' });
+        
+        child.on('error', (error: any) => {
+            reject(error);
+        });
+        
+        child.on('close', (code: number) => {
+            if (code === 0) {
+                resolve();
+            } else {
+                reject(new Error(`打开文件失败，退出码: ${code}`));
+            }
+        });
+        
+        // 立即分离子进程，让它在后台运行
+        child.unref();
+    });
+}
 
 /**
  * 获取不重复的文件/文件夹名称
